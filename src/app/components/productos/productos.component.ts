@@ -63,10 +63,12 @@ export class ProductosComponent implements OnInit {
     this.editingId = producto.id!;
   }
 
-  deleteProducto(id: number) {
-    this.productosService.deleteProducto(id).subscribe({
-      next: () => this.loadProductos()
-    });
+  deleteProducto(id: number, nombre: string) {
+    if (confirm(`¿Estás seguro de eliminar "${nombre}"?`)) {
+      this.productosService.deleteProducto(id).subscribe({
+        next: () => this.loadProductos()
+      });
+    }
   }
 
   resetForm() {

@@ -40,7 +40,7 @@
           <td>S/. {{ producto.precio }}</td>
           <td class="actions">
             <button class="btn-edit" (click)="editProducto(producto)">Editar</button>
-            <button class="btn-delete" (click)="deleteProducto(producto.id!)">Eliminar</button>
+            <button class="btn-delete" (click)="deleteProducto(producto.id!, producto.nombre)">Eliminar</button>
           </td>
         </tr>
       </tbody>
