@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { ProductosService, Producto } from '../../services/productos.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-productos',
@@ -16,7 +18,11 @@ export class ProductosComponent implements OnInit {
   precio: number | null = null;
   editingId: number | null = null;
 
-  constructor(private productosService: ProductosService) { }
+  constructor(
+    private productosService: ProductosService,
+    private auth: AuthService,
+    private router: Router
+  ) { }
 
   ngOnInit() {
     this.loadProductos();
@@ -67,5 +73,10 @@ export class ProductosComponent implements OnInit {
     this.nombre = '';
     this.precio = null;
     this.editingId = null;
+  }
+
+  logout() {
+    this.auth.logout();
+    this.router.navigate(['/login']);
   }
 }
