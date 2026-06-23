@@ -51,7 +51,6 @@ __pycache__/
 .Python
 env/
 venv/
-*.sqlite3
 
 # Laboratorio
 zkaboratorio.txt
